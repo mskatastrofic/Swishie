@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Swishie</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#24262c"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#000;--c:#171717;--t:#fff;--m:#bdbdbd;--a:#ff2d95;--o:#ff8a1f;color-scheme:dark}
+body{margin:0 auto;max-width:480px;padding:16px;background:var(--bg);color:var(--t);font:16px/1.4 system-ui,sans-serif}
+h1{margin:0 0 4px}h2{color:var(--a);font-size:1rem;margin:20px 0 6px}p{color:var(--m);margin:4px 0}
+label{display:flex;gap:12px;align-items:center;background:var(--c);padding:14px;border-radius:10px;margin:6px 0}
+input[type=checkbox]{width:24px;height:24px;accent-color:var(--a);flex:none}
+input:checked+span{text-decoration:line-through;color:var(--m)}
+progress{width:100%;accent-color:var(--a)}
+input[type=number]{font:inherit;width:90px;padding:10px;border-radius:8px;border:1px solid var(--m);background:var(--c);color:var(--t)}
+label span{flex:1}a.v{color:var(--a);font-weight:600;white-space:nowrap;padding:6px}
+select,.row input{font:inherit;padding:8px;border-radius:8px;border:1px solid var(--m);background:var(--c);color:var(--t)}
+.row input{width:64px}.row{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--c);padding:10px;border-radius:10px;margin:6px 0}
+svg{width:100%;height:auto;color:var(--m)}
+button{font:inherit;padding:10px 14px;border:0;border-radius:8px;background:var(--a);color:var(--bg);font-weight:600}
+details{background:var(--c);border-radius:10px;margin:8px 0;padding:0 10px}summary{padding:14px 0;font-weight:700;color:var(--a);cursor:pointer}
+details .row{background:var(--bg)}.pb{display:block;color:var(--m);font-size:.85rem}
+.banner{background:var(--a);color:var(--bg);border-radius:10px;padding:12px;margin:8px 0;font-weight:700}
+h1,h2,a.v,summary{color:var(--o)}h1{color:var(--a)}progress{accent-color:var(--o)}button,.banner{background:linear-gradient(90deg,var(--a),var(--o));color:#000}
+nav{position:sticky;top:0;display:flex;gap:6px;background:var(--bg);padding:8px 0;z-index:2}
+nav button{flex:1;padding:10px 4px;background:#222;color:#fff}nav button[aria-current=true]{background:var(--a);color:#000}
+.card{background:var(--c);border-radius:10px;margin:8px 0;padding:0 10px 4px}.card>label{padding:14px 0 6px;margin:0;font-weight:700}
+.card details{margin:0;padding:0}.card summary{padding:8px 0}li{margin:4px 0}.row label{background:none;padding:6px;margin:0}
+input[type=text]{font:inherit;width:100%;box-sizing:border-box;padding:12px;border-radius:8px;border:1px solid var(--m);background:var(--c);color:var(--t)}
+select{max-width:100%}[hidden]{display:none}
+body{padding-bottom:110px}
+:root{--bg:#24262c;--c:#32353e;--a:#ff4fa3}
+body{background:var(--bg)}
+nav{position:fixed;top:auto;bottom:0;left:0;right:0;max-width:512px;margin:auto;background:var(--c);padding:10px 8px 14px;align-items:center}
+nav button{background:none;color:var(--m);font-size:.85rem}
+nav button[aria-current=true]{background:none;color:var(--a)}
+nav button.ball{flex:0 0 72px;height:72px;margin-top:-34px;border-radius:50%;background:var(--o);color:#000;font-size:2rem}
+.stats{display:flex;justify-content:space-between;text-align:center;gap:8px}.stats b{display:block;font-size:1.7rem;color:var(--a)}
+.box{background:var(--c);border-radius:14px;padding:14px;margin:12px 0}.wide{width:100%;margin:6px 0;padding:14px}
+.gin{display:grid;grid-template-columns:1fr 1fr;gap:8px}.gin input,.gin textarea{font:inherit;width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid var(--m);background:var(--c);color:var(--t)}
+.bars{display:flex;align-items:flex-end;gap:6px;height:90px}.bars i{flex:1;background:var(--o);border-radius:4px 4px 0 0}
+.art{width:100%;border-radius:10px;display:block}.buddy{width:130px;display:block;margin:0 auto}
+nav button.ball{background:none;padding:0}nav button.ball img{width:72px;height:72px;display:block}
+nav{border-top:1px solid #454954}
+#cover{position:fixed;inset:0;z-index:9;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;border:0;width:100%;color:var(--t);border-radius:0;font:inherit}
+#cover[hidden]{display:none}#cover img{width:220px}#cover b{font-size:2.6rem;color:var(--a)}#cover small{font-size:1rem}
+@font-face{font-family:Baloo;font-weight:600;font-display:swap;src:url(baloo-2-600.woff2) format("woff2")}@font-face{font-family:Baloo;font-weight:700;font-display:swap;src:url(baloo-2-700.woff2) format("woff2")}@font-face{font-family:Nunito;font-weight:500;font-display:swap;src:url(nunito-500.woff2) format("woff2")}@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(nunito-700.woff2) format("woff2")}
+body,button,input,select,textarea{font-family:Nunito,system-ui,sans-serif}body{font-weight:500}h1,h2,h3,#cover b,.stats b{font-family:Baloo,system-ui,sans-serif}
+.card{position:relative}.card>input{position:absolute;left:12px;top:17px;margin:0;width:26px;height:26px;z-index:1}
+.card details{background:none}.card summary{list-style:none;padding:12px 0 8px 40px;min-height:40px;color:var(--t)}.card summary::-webkit-details-marker{display:none}
+.card summary b{display:block}.card summary b::after{content:" ▾";color:var(--a)}.card details[open] summary b::after{content:" ▴"}.card summary small{color:var(--o);font-weight:700}
+.chips{display:flex;align-items:center;gap:6px;margin:8px 0}.chips span{width:72px}.chips .chip{flex:1;min-height:44px;border-radius:22px;border:2px solid var(--a);background:none;color:var(--t)}
+.chips .chip[aria-pressed=true]{background:var(--a);color:#000;font-weight:700}
+</style></head><body>
+<h1>Swishie</h1>
+<button id="cover" onclick="this.hidden=true"><img src="buddy.webp" alt=""><b>Swishie</b><span>Your hoops buddy</span><small>Tap to start</small></button>
+<nav><button data-v="home">Home</button><button data-v="lib">Drills</button><button data-v="work" class="ball" aria-label="Workouts"><img src="ball.png" alt=""></button><button data-v="stats">Practice</button><button data-v="games">Games</button></nav>
+<div id="news" aria-live="polite"></div>
+<section id="home" hidden><img class="buddy" src="buddy.webp" alt="Swishie mascot"><div class="box"><p id="lastw"></p><div class="stats" id="hstats"></div></div>
+<button class="wide" id="again">Do my last workout</button>
+<div class="box"><p>Last game</p><div class="stats" id="hgame"></div><button class="wide" id="addg">+ Add game</button></div>
+</section>
+<section id="games" hidden><h2>Add a game</h2><div class="gin">
+<input id="g-date" type="date" aria-label="Date"><input id="g-opp" type="text" placeholder="Opponent" aria-label="Opponent">
+<input id="g-pts" type="number" min="0" placeholder="Points (needed)" aria-label="Points"><input id="g-reb" type="number" min="0" placeholder="Rebounds" aria-label="Rebounds">
+<input id="g-ast" type="number" min="0" placeholder="Assists" aria-label="Assists"><input id="g-stl" type="number" min="0" placeholder="Steals" aria-label="Steals">
+<input id="g-fls" type="number" min="0" placeholder="Fouls" aria-label="Fouls"><input id="g-note" type="text" placeholder="Went well / work on" aria-label="Notes"></div>
+<button class="wide" id="saveG">Save game</button><h2>My averages</h2><div class="box stats" id="avg"></div><h2>Points, last 8 games</h2><div class="box bars" id="chart"></div><div id="glist"></div></section>
+<section id="work"><button class="wide" id="newW">+ New workout</button><p>Stop if knees, ankles or shins hurt.</p><select id="pick" aria-label="Workout"></select>
+<p id="count"></p><progress id="bar" value="0"></progress><div id="list"></div>
+<button id="finish">Log session and start fresh</button></section>
+<section id="lib" hidden></section>
+<section id="build" hidden><h2>Make your own workout</h2><input id="wname" type="text" placeholder="Workout name" aria-label="Workout name"><div id="choose"></div><button id="saveW">Save workout</button><h2>Saved</h2><div id="saved"></div></section>
+<section id="stats" hidden><h2>Shooting progress</h2><div id="prog"></div><h2>My log</h2><p id="done"></p><div id="hist"></div></section>
+<script>
+// angle: 0 = right baseline, 90 = straight out, 180 = left baseline. r = distance from hoop.
+const P=(a,r)=>[Math.round(170+r*Math.cos(a*Math.PI/180)),Math.round(32+r*Math.sin(a*Math.PI/180))];
+const spot=(angles,rs)=>angles.map((a,i)=>[P(a,Array.isArray(rs)?rs[i]:rs)]);
+const five=[0,45,90,135,180];
+const path=(...pts)=>pts.map(([a,r])=>P(a,r));
+const D={
+spot:{title:"Spot shooting",help:"Put a cone on each number and shoot from there.",maps:{
+"Close 1":spot(five,48),"Close 2":spot([20,55,90,125,160],62),"Close 3":spot([5,40,90,140,175],74),
+"Mid 1":spot(five,108),"Mid 2":spot([20,60,90,120,160],98),"Mid 3":spot([10,40,90,140,170],120),
+"Long 1":spot(five,[157,170,172,170,157]),"Long 2":spot([20,65,90,115,160],[164,172,190,172,164]),"Long 3":spot([10,45,90,135,170],[160,178,205,178,160])}},
+move:{title:"Shots on the move",help:"Start on the hollow cone, move along the dashed line and shoot from the number.",maps:{
+"Close 1":[path([10,115],[30,50]),path([90,120],[90,52]),path([170,115],[150,50])],
+"Close 2":[path([20,125],[45,50]),path([105,125],[75,52]),path([175,100],[135,48])],
+"Close 3":[path([60,110],[15,55]),path([75,130],[105,55]),path([120,110],[165,55])],
+"Mid 1":[path([5,155],[35,105]),path([90,185],[90,110]),path([175,155],[145,105])],
+"Mid 2":[path([45,165],[20,100]),path([110,180],[75,108]),path([175,150],[130,105])],
+"Mid 3":[path([70,175],[50,105]),path([20,120],[90,100]),path([110,175],[130,105])],
+"Long 1":[path([60,100],[25,166]),path([90,100],[90,185]),path([120,100],[155,166])],
+"Long 2":[path([15,105],[55,172]),path([135,90],[105,180]),path([175,120],[140,172])],
+"Long 3":[path([10,70],[20,160]),path([55,100],[90,190]),path([170,70],[160,160])]}},
+step:{title:"Step backs",help:"Dribble from the hollow cone to the small drop cone, then step back to the number.",maps:{
+"Close 1":[path([20,120],[25,30],[30,70]),path([90,130],[90,32],[90,75]),path([160,120],[155,30],[150,70])],
+"Close 2":[path([55,125],[50,28],[55,70]),path([5,105],[5,40],[5,82]),path([125,125],[130,28],[125,70])],
+"Close 3":[path([70,135],[40,30],[45,68]),path([120,135],[90,28],[90,62]),path([110,135],[140,30],[135,68])],
+"Mid 1":[path([25,170],[35,70],[38,118]),path([90,195],[90,75],[90,125]),path([155,170],[145,70],[142,118])],
+"Mid 2":[path([50,180],[55,65],[60,115]),path([5,150],[10,68],[10,115]),path([130,180],[125,65],[120,115])],
+"Mid 3":[path([22,158],[22,62],[25,105]),path([65,185],[70,68],[75,112]),path([158,158],[158,62],[155,105])],
+"Long 1":[path([60,195],[40,112],[42,165]),path([90,205],[90,112],[90,170]),path([120,195],[140,112],[138,165])],
+"Long 2":[path([35,185],[22,110],[20,158]),path([80,200],[70,118],[72,175]),path([145,185],[158,110],[160,158])],
+"Long 3":[path([75,200],[55,112],[55,165]),path([105,205],[100,115],[102,172]),path([125,200],[130,112],[128,165])]}}};
+function court(kind,map){
+let g='<g fill="none" stroke="currentColor" stroke-width="2"><path d="M1 1H339V249H1Z M130 1V110H211V1 M40 1V33A130.5 130 0 0 0 301 33V1 M142 11H198 M170 11V17 M144 32A26 26 0 0 0 196 32 M130 39h-5M130 57h-5M130 75h-5M130 93h-5M211 39h5M211 57h5M211 75h5M211 93h5 M1 145h14M339 145h-14 M1 227H339"/><circle cx="170" cy="27" r="10"/><path d="M130 110A40 40 0 0 0 210 110"/><path d="M130 110A40 40 0 0 1 210 110" stroke-dasharray="5 4"/><circle cx="170" cy="227" r="42"/></g>';
+map.forEach((pts,i)=>{const [x,y]=pts.at(-1);
+if(pts.length>1){g+='<polyline points="'+pts.join(" ")+'" fill="none" stroke="var(--a)" stroke-width="2" stroke-dasharray="5 4"/>';
+const [a,b]=pts[0];g+=`<circle cx="${a}" cy="${b}" r="11" fill="var(--c)" stroke="var(--a)" stroke-width="3"/>`;
+if(pts.length>2){const [c,d]=pts[1];g+=`<circle cx="${c}" cy="${d}" r="5" fill="var(--a)"/>`}}
+g+=`<circle cx="${x}" cy="${y}" r="11" fill="var(--a)"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="700" fill="#000">${i+1}</text>`});
+return `<svg viewBox="0 0 340 250" role="img" aria-label="Half court cone map">${g}</svg>`}
+
+const flip=p=>p.map(([x,y])=>[340-x,y]);
+const lay=(...pts)=>({"Right side":[path(...pts)],"Left side":[flip(path(...pts))]});
+const spotD=D.spot.maps,moveD=D.move.maps,stepD=D.step.maps;
+D.form={title:"Form shooting",maps:{"Inner circle":spot([12,90,168],34)}};
+D.lay={title:"Layup",maps:lay([45,155],[45,60],[35,24])};
+D.side={title:"Side-step layup",maps:lay([45,155],[30,80],[80,30])};
+D.pivot={title:"Pivot layup",maps:lay([50,150],[25,65],[70,28])};
+D.spin={title:"Spin layup",maps:lay([75,155],[65,75],[20,30])};
+D.ft={title:"Free throws",maps:{"Line":spot([90],80)}};
+for(const k of ["spot","move"])for(const n in D[k].maps)if(n.startsWith("Long"))D[k].maps[n]=D[k].maps[n].map(pts=>{const [x,y]=pts.at(-1),dx=x-170,dy=y-32,r=Math.hypot(dx,dy),nr=Math.max(144,144+(r-157)*.6);return [...pts.slice(0,-1),[Math.round(170+dx*nr/r),Math.round(32+dy*nr/r)]]});
+const L=[];
+const add=(cat,id,name,tips,extra)=>L.push({cat,id,name,tips,...extra});
+add("Warm-up","jog","Jog or shuffle",["Start slow and stay light on your feet","Shuffle low, without crossing your feet","Keep going for 2 minutes"]);
+add("Warm-up","swings","Leg swings and calf raises",["Hold a wall or post","Swing each leg forward and back 10 times","Rise onto your toes, then lower slowly, 10 times"]);
+add("Handling","pound","Pound dribbles",["Feet shoulder-width, knees bent","Dribble hard below your hip","Eyes up","30 seconds each hand"]);
+add("Handling","cross","Crossovers",["Stay low","Push the ball across below your knees","Catch it with the other hand out wide","30 seconds"]);
+add("Handling","legs","Between the legs",["Step one foot forward","Push the ball through from the front","Receive it behind with the other hand","30 seconds"]);
+add("Handling","back","Behind the back",["Knees bent, chest up","Wrap your hand around the side of the ball","Push it behind you to the other hand","30 seconds"]);
+add("Handling","zig","Cone zigzags",["Set cones in a zigzag","Dribble at each cone, then change hands","Keep the ball on the side away from the cone"]);
+add("Shooting","form","Form shooting",["Feet shoulder-width, knees bent","Elbow under the ball, guide hand on the side","Push up through your legs and hold the follow-through","Make 5 in a row, then move to the next spot"],{kind:"form",q:"form shooting drill"});
+add("Shooting","elbow","Elbow to elbow",["Shoot from one elbow","Get your rebound","Move to the other elbow and set your feet","10 makes"]);
+add("Shooting","pull","One-dribble pull-ups",["Start on the wing","One hard dribble","Plant both feet, then go straight up","5 makes each side"]);
+add("Shooting","spot","Spot shooting",["Put a cone on each number","Set your feet before each shot","Hold your follow-through"],{kind:"spot"});
+add("Shooting","move","Shots on the move",["Start on the hollow cone","Dribble along the dashed line","Slow down, plant both feet and shoot"],{kind:"move"});
+add("Shooting","step","Step backs",["Dribble hard to the small drop cone","Plant your front foot","Push back to the number","Land balanced, then shoot"],{kind:"step"});
+add("Shooting","ft","Free throws",["Feet just behind the line","Same routine every time","Bend, lift and follow through"],{kind:"ft"});
+add("Layups","lay","Standard layup",["Right side: step right, then left","Jump off your left foot, right knee up","Lay it softly off the top corner of the square","Left side: do the opposite"],{kind:"lay",q:"layup for beginners"});
+add("Layups","side","Side-step layup",["Run in and pick up your dribble at the dot","Step one way","Then step across the other way","Jump off that second foot and finish"],{kind:"side",q:"euro step layup for beginners"});
+add("Layups","pivot","Pivot layup",["Jump stop on both feet at the dot","Pick one pivot foot and keep it planted","Turn with your other foot toward the hoop","Go up strong"],{kind:"pivot",q:"jump stop pivot layup"});
+add("Layups","spin","Spin layup",["Plant your front foot at the dot","Turn your back and spin, ball close to your body","Keep your dribble legal: gather, then two steps","Finish off the backboard"],{kind:"spin",q:"spin move layup for beginners"});
+add("Jump","squat","Squats to calf raise",["Feet shoulder-width","Sit back, chest up","Stand and rise onto your toes","8 reps"]);
+add("Jump","stepup","Step-ups",["Use a low, solid step","Whole foot on the step","Push through that leg to stand","6 each leg"]);
+add("Jump","hops","Small jumps",["Bend your knees a little","Jump low","Land softly and quietly","5 jumps"]);
+add("Cool-down","stretch","Stretch",["Calves, quads and hips","Hold each for 30 seconds","Breathe and don't bounce"]);
+const HELP={lay:"Hollow circle is your start, dot is your footwork spot, number is your finish.",side:0,pivot:0,spin:0};
+const BUILT=[{name:"TEST Workout",ids:["jog","swings","pound","cross","legs","back","zig","form","elbow","pull","spot","move","step","ft","lay","side","pivot","spin","squat","stepup","hops","stretch"]},{name:"Hoops practice",ids:["jog","swings","pound","cross","legs","back","form","elbow","pull","spot","ft","squat","stepup","hops","stretch"]}];
+let s={ticks:{},sessions:[],shots:{},att:{},pick:{},workouts:[],current:"TEST Workout",games:[],theme:"dark"};
+try{Object.assign(s,JSON.parse(localStorage.getItem("hoopbuddy"))||{})}catch(e){}
+if(typeof s.att!=="object")s.att={};
+const $=id=>document.getElementById(id),keep=()=>{try{localStorage.setItem("hoopbuddy",JSON.stringify(s))}catch(e){}};
+const el=(t,text,c)=>{const e=document.createElement(t);if(text!==undefined)e.textContent=text;if(c)e.className=c;return e};
+const day=()=>new Date().toLocaleDateString("en-AU",{day:"numeric",month:"short"});
+const setsOf=x=>x.sets||(x.spots&&x.spots.length?[{id:"spot|"+(x.range==="Mid"?"Mid A":"Close"),att:x.att,spots:x.spots}]:[]);
+const pc=(m,of)=>Math.round(m/of*100);
+const best=(id,i)=>{let b=null;s.sessions.forEach(x=>setsOf(x).filter(t=>t.id===id).forEach(t=>t.spots.filter(k=>k.i===i).forEach(k=>{const v=pc(k.m,+t.att);if(b===null||v>b)b=v})));return b};
+const label=id=>{const [k,n]=id.split("|");return (D[k]?D[k].title:k)+", "+n};
+const all=()=>[...BUILT,...s.workouts];
+const current=()=>all().find(w=>w.name===s.current)||BUILT[0];
+// how-to points, map, score boxes and video for one drill
+function details(d,scoring){
+const box=el("div"),ul=el("ul");d.tips.forEach(t=>ul.append(el("li",t)));box.append(ul);
+if(["jog", "swings", "pound", "cross", "legs", "back", "zig", "squat", "stepup", "hops", "stretch", "elbow", "pull"].includes(d.id))["d"].forEach(t=>{const i=el("img");i.className="art a"+t;i.loading="lazy";i.alt=d.name;i.src=`art-${d.id}-${t}.webp`;box.append(i)});
+if(!d.kind)return box;
+const k=d.kind,maps=D[k].maps,pickMap=el("select"),att=el("select"),pic=el("div"),rows=el("div");
+Object.keys(maps).forEach(n=>pickMap.add(new Option(n)));[10,20,30].forEach(n=>att.add(new Option(n)));
+pickMap.value=maps[s.pick[k]]?s.pick[k]:Object.keys(maps)[0];att.value=s.att[k]||10;
+const names=Object.keys(maps),chips=el("div"),p=el("p");
+function chipRows(){chips.replaceChildren();if(names.length<2)return;
+const parts=n=>/^(Close|Mid|Long) \d$/.test(n)?n.split(" "):null,cur=parts(pickMap.value);
+const row=(title,opts,on,to)=>{const r=el("div",undefined,"chips");r.append(el("span",title));opts.forEach(o=>{const c=el("button",o,"chip");c.type="button";c.setAttribute("aria-pressed",o===on);c.onclick=()=>{pickMap.value=to(o);pickMap.onchange()};r.append(c)});chips.append(r)};
+if(cur){row("Distance",["Close","Mid","Long"],cur[0],o=>o+" "+cur[1]);row("Spots",["1","2","3"],cur[1],o=>cur[0]+" "+o)}else row("Side",names,pickMap.value,o=>o)}
+if(scoring&&k!=="form")p.append("Shots ",att);box.append(chips,p);
+if(k in HELP)box.append(el("p",HELP.lay));box.append(pic,rows);
+function draw(){chipRows();const id=k+"|"+pickMap.value;pic.innerHTML=court(k,maps[pickMap.value]);rows.replaceChildren();if(!scoring)return;
+maps[pickMap.value].forEach((_,i)=>{const row=el("div",undefined,"row");
+if(k==="form"){const l=el("label"),c=el("input");c.type="checkbox";const key="form"+i;c.checked=!!s.ticks[key];c.onchange=()=>{s.ticks[key]=c.checked;keep()};l.append(c,el("span","Spot "+(i+1)+": 5 in a row"));row.append(l);rows.append(row);return}
+const name=el("span","Spot "+(i+1)),w=el("span"),f=el("input"),b=best(id,i);name.append(el("span",b===null?"No PB yet":"PB "+b+"%","pb"));
+f.type="number";f.min=0;f.max=att.value;f.inputMode="numeric";f.value=(s.shots[id]||{})[i]??"";f.setAttribute("aria-label",d.name+" spot "+(i+1)+" made");
+f.oninput=()=>{if(f.value!=="")f.value=Math.max(0,Math.min(+att.value,Math.floor(+f.value)));(s.shots[id]=s.shots[id]||{})[i]=f.value;keep()};
+w.append(f," / "+att.value);row.append(name,w);rows.append(row)})}
+pickMap.onchange=()=>{s.pick[k]=pickMap.value;keep();draw()};
+att.onchange=()=>{s.att[k]=att.value;Object.keys(s.shots).filter(x=>x.startsWith(k+"|")).forEach(x=>delete s.shots[x]);keep();draw()};
+draw();return box}
+function count(){const b=[...document.querySelectorAll("#list .main")],n=b.filter(x=>x.checked).length;$("count").textContent=n+" of "+b.length+" done";$("bar").max=b.length;$("bar").value=n}
+function workout(){const w=current();$("pick").replaceChildren(...all().map(x=>new Option(x.name)));$("pick").value=w.name;
+const out=[];let cat="";L.filter(d=>w.ids.includes(d.id)).forEach(d=>{if(d.cat!==cat){cat=d.cat;out.push(el("h2",cat))}
+const card=el("div",undefined,"card"),c=el("input"),more=el("details"),sum=el("summary");c.type="checkbox";c.className="main";c.setAttribute("aria-label",d.name+" done");c.checked=!!s.ticks[d.id];c.onchange=()=>{s.ticks[d.id]=c.checked;keep();count()};
+sum.append(el("b",d.name),el("small",d.kind?"How to, map and scores":"How to"));more.append(sum,details(d,true));card.append(c,more);out.push(card)});
+$("list").replaceChildren(...out);count()}
+function library(){let cat="";L.forEach(d=>{if(d.cat!==cat){cat=d.cat;$("lib").append(el("h2",cat))}const x=el("details");x.append(el("summary",d.name));x.ontoggle=()=>{if(x.open&&x.children.length===1)x.append(details(d,false))};$("lib").append(x)})}
+function builder(){let cat="";L.forEach(d=>{if(d.cat!==cat){cat=d.cat;$("choose").append(el("h2",cat))}const l=el("label"),c=el("input");c.type="checkbox";c.value=d.id;l.append(c,el("span",d.name));$("choose").append(l)});saved()}
+function saved(){$("saved").replaceChildren(...s.workouts.map((w,i)=>{const r=el("div",undefined,"row"),b=el("button","Delete");b.onclick=()=>{if(!confirm("Delete "+w.name+"?"))return;s.workouts.splice(i,1);keep();saved();workout()};r.append(el("span",w.name+" ("+w.ids.length+" drills)"),b);return r}));if(!s.workouts.length)$("saved").textContent="None yet."}
+function view(v){document.querySelectorAll("section").forEach(x=>x.hidden=x.id!==v);document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-current",b.dataset.v===v));if(v==="work")workout();if(v==="home")home();if(v==="games")games();if(v==="stats")stats();scrollTo(0,0)}
+function levelUps(){const out=[];for(const kind of ["spot","move","step"]){const order=["Close","Mid","Long"].filter(r=>Object.keys(D[kind].maps).some(n=>n.startsWith(r)));
+let msg=null;order.slice(0,-1).forEach((r,j)=>{const goes=[];s.sessions.forEach(x=>setsOf(x).forEach(t=>{const [k,n]=t.id.split("|");if(k===kind&&n.startsWith(r)&&D[k].maps[n]&&t.spots.length===D[k].maps[n].length)goes.push(t)}));
+if(goes.length>=3&&goes.slice(-3).every(t=>t.spots.every(k=>k.m/t.att>=.6)))msg="Level up! "+D[kind].title+": you're ready for "+order[j+1]+" range."});if(msg)out.push(msg)}return out}
+const banners=(news=[])=>$("news").replaceChildren(...[...news,...levelUps()].map(t=>el("div",t,"banner")));
+function stats(){const ids={};s.sessions.forEach(x=>setsOf(x).forEach(t=>(ids[t.id]=ids[t.id]||[]).push({d:x.d,v:pc(t.spots.reduce((a,k)=>a+k.m,0),t.spots.length*t.att)})));
+const box=$("prog");box.replaceChildren();for(const id in ids){box.append(el("h2",label(id)));ids[id].slice(-8).forEach(g=>{const b=el("progress");b.max=100;b.value=g.v;box.append(el("p",g.d+": "+g.v+"%"),b)})}
+if(!box.children.length)box.textContent="Log a session with shot scores to see your progress.";
+$("done").textContent=s.sessions.length?s.sessions.length+" sessions logged":"None yet";
+$("hist").replaceChildren(...s.sessions.slice().reverse().map(x=>el("p",typeof x==="string"?x:x.d+(x.w?" "+x.w:"")+": "+x.n+"/"+x.of+" done"+(x.ft==null?"":", free throws "+x.ft+"/10")+setsOf(x).map(t=>". "+label(t.id)+": "+t.spots.map(k=>(k.i+1)+") "+k.m+"/"+t.att).join(", ")).join(""))))}
+$("pick").onchange=e=>{s.current=e.target.value;keep();workout()};
+$("finish").onclick=()=>{const w=current(),boxes=[...document.querySelectorAll("#list .main")],n=boxes.filter(x=>x.checked).length;
+const sets=Object.entries(s.shots).map(([id,o])=>({id,att:+(s.att[id.split("|")[0]]||10),spots:Object.entries(o).filter(([,m])=>m!=="").map(([i,m])=>({i:+i,m:+m}))})).filter(t=>t.spots.length);
+if(!n&&!sets.length)return;
+const news=[];sets.forEach(t=>t.spots.forEach(k=>{const old=best(t.id,k.i),now=pc(k.m,t.att);if(old!==null&&now>old)news.push("🎉 New PB! "+label(t.id)+" spot "+(k.i+1)+": "+now+"%")}));
+s.sessions.push({d:day(),w:w.name,n,of:boxes.length,sets});s.ticks={};s.shots={};keep();workout();banners(news);scrollTo(0,0)};
+$("saveW").onclick=()=>{const name=$("wname").value.trim(),ids=[...document.querySelectorAll("#choose input:checked")].map(x=>x.value);
+if(!name||!ids.length)return alert("Add a name and tick at least one drill.");if(BUILT.some(w=>w.name===name))return alert("Pick a different name.");
+s.workouts=s.workouts.filter(w=>w.name!==name);s.workouts.push({name,ids});s.current=name;keep();$("wname").value="";document.querySelectorAll("#choose input").forEach(x=>x.checked=false);saved();view("work")};
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{banners();view(b.dataset.v)});
+const stat=(v,l)=>{const d=el("div");d.append(el("b",String(v)),el("span",l));return d};
+function home(){const x=s.sessions.at(-1),sets=x?setsOf(x):[],m=sets.reduce((a,t)=>a+t.spots.reduce((c,k)=>c+k.m,0),0),of=sets.reduce((a,t)=>a+t.spots.length*t.att,0);
+let pbs=0;const top={};s.sessions.forEach(z=>setsOf(z).forEach(t=>t.spots.forEach(k=>{const key=t.id+k.i,v=k.m/t.att;if(key in top&&v>top[key])pbs++;top[key]=Math.max(top[key]||0,v)})));
+$("lastw").textContent=x?"Last workout: "+x.w+", "+x.d:"No workouts yet. Start your first one.";
+$("hstats").replaceChildren(stat(x?x.n+"/"+x.of:"-","drills done"),stat(of?pc(m,of)+"%":"-","shooting"),stat(pbs,"PBs beaten"));
+const g=s.games.at(-1)||{};$("hgame").replaceChildren(stat(g.pts??"-","points"),stat(g.reb||"-","rebounds"),stat(g.ast||"-","assists"))}
+function games(){const n=s.games.length,av=k=>n?(s.games.reduce((a,g)=>a+(+g[k]||0),0)/n).toFixed(1):"-";
+$("avg").replaceChildren(stat(av("pts"),"points"),stat(av("reb"),"rebounds"),stat(av("ast"),"assists"),stat(av("stl"),"steals"));
+const last=s.games.slice(-8),max=Math.max(1,...last.map(g=>+g.pts));
+$("chart").replaceChildren(...last.map(g=>{const i=el("i");i.style.height=(g.pts/max*100)+"%";i.title=g.pts+" points";return i}));
+$("glist").replaceChildren(...s.games.slice().reverse().map(g=>el("p",[g.date,g.opp,g.pts+" pts",g.reb&&g.reb+" reb",g.ast&&g.ast+" ast",g.stl&&g.stl+" stl",g.fls&&g.fls+" fouls",g.note].filter(Boolean).join(" · "))))}
+const F=["date","opp","pts","reb","ast","stl","fls","note"];
+$("saveG").onclick=()=>{if($("g-pts").value==="")return alert("Add your points first.");s.games.push(Object.fromEntries(F.map(k=>[k,$("g-"+k).value])));keep();F.forEach(k=>$("g-"+k).value="");games()};
+$("again").onclick=()=>{const x=s.sessions.at(-1);if(x&&x.w)s.current=x.w;keep();view("work")};
+$("addg").onclick=()=>view("games");$("newW").onclick=()=>view("build");
+library();builder();view("home");banners();
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js");
+</script></body></html>
