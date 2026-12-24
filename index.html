@@ -124,6 +124,8 @@ const pull=(a,b,from,to)=>[path([a,from],[a,to]),path([b,from],[b,to])];
 D.pull={title:"One-dribble pull-ups",maps:{"Close 1":pull(45,135,105,55),"Close 2":pull(70,110,110,60),"Close 3":pull(15,165,105,55),
 "Mid 1":pull(45,135,142,95),"Mid 2":pull(62,118,145,95),"Mid 3":pull(12,168,140,95),
 "Long 1":pull(45,135,195,150),"Long 2":pull(70,110,210,160),"Long 3":[path([32,172],[15,150]),path([148,172],[165,150])]}};
+// mid range: halfway between the key and the three-point line at the sides, just past the free throw line up top
+for(const k of ["spot","move","step","pull"])for(const n in D[k].maps)if(n.startsWith("Mid")){const off=[0,-7,9][n.at(-1)-1];D[k].maps[n]=D[k].maps[n].map(pts=>{const [x,y]=pts.at(-1),dx=x-170,dy=y-32,r=Math.hypot(dx,dy),f=(85+15*Math.max(0,dy/r)+off)/r;return pts.map(([a,b])=>[Math.round(170+(a-170)*f),Math.round(32+(b-32)*f)])})}
 for(const k of ["spot","move"])for(const n in D[k].maps)if(n.startsWith("Long"))D[k].maps[n]=D[k].maps[n].map(pts=>{const [x,y]=pts.at(-1),dx=x-170,dy=y-32,r=Math.hypot(dx,dy),nr=Math.max(144,144+(r-157)*.6);return [...pts.slice(0,-1),[Math.round(170+dx*nr/r),Math.round(32+dy*nr/r)]]});
 const L=[];
 const add=(cat,id,name,tips,extra)=>L.push({cat,id,name,tips,...extra});
