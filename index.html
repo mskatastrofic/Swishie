@@ -43,13 +43,13 @@ nav{border-top:1px solid #454954}
 @font-face{font-family:Baloo;font-weight:600;font-display:swap;src:url(baloo-2-600.woff2) format("woff2")}@font-face{font-family:Baloo;font-weight:700;font-display:swap;src:url(baloo-2-700.woff2) format("woff2")}@font-face{font-family:Nunito;font-weight:500;font-display:swap;src:url(nunito-500.woff2) format("woff2")}@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(nunito-700.woff2) format("woff2")}
 body,button,input,select,textarea{font-family:Nunito,system-ui,sans-serif}body{font-weight:500}h1,h2,h3,#cover b,.stats b{font-family:Baloo,system-ui,sans-serif}
 .card{position:relative}.card>input{position:absolute;left:12px;top:17px;margin:0;width:26px;height:26px;z-index:1}
-.card details{background:none}.card summary{list-style:none;padding:12px 0 8px 40px;min-height:40px;color:var(--t)}.card summary::-webkit-details-marker{display:none}
-.card summary b{display:block}.card summary b::after{content:" ▾";color:var(--a)}.card details[open] summary b::after{content:" ▴"}.card summary small{color:var(--o);font-weight:700}
+.card details{background:none}.card summary{list-style:none;cursor:pointer;color:var(--t)}.card summary::-webkit-details-marker{display:none}.card .whole summary,.card .head{padding:12px 0 8px 40px;min-height:40px}.card .how summary{color:var(--o);font-weight:700;padding:12px 0}.card .how summary::after,.card .hint::after{content:" ▾";color:var(--a)}.card details[open] summary::after,.card details[open] .hint::after{content:" ▴"}.card .hint{display:block;color:var(--m);font-size:.85rem}.card .head b{display:block}
+.card summary b{display:block}.card small{display:block;color:var(--o);font-weight:700;font-size:.95rem}details.item{background:var(--bg)}
 .chips{display:flex;align-items:center;gap:6px;margin:8px 0}.chips span{width:72px}.chips .chip{flex:1;min-height:44px;border-radius:22px;border:2px solid var(--a);background:none;color:var(--t)}
 .chips .chip[aria-pressed=true]{background:var(--a);color:#000;font-weight:700}
 </style></head><body>
 <h1>Swishie</h1>
-<button id="cover" onclick="this.hidden=true"><img src="buddy.webp" alt=""><b>Swishie</b><span>Your hoops buddy</span><small>Tap to start</small></button>
+<button id="cover" onclick="this.hidden=true"><img src="buddy.webp" alt=""><b>Swishie</b><span>Your hoops buddy</span></button>
 <nav><button data-v="home">Home</button><button data-v="lib">Drills</button><button data-v="work" class="ball" aria-label="Workouts"><img src="ball.png" alt=""></button><button data-v="stats">Practice</button><button data-v="games">Games</button></nav>
 <div id="news" aria-live="polite"></div>
 <section id="home" hidden><img class="buddy" src="buddy.webp" alt="Swishie mascot"><div class="box"><p id="lastw"></p><div class="stats" id="hstats"></div></div>
@@ -120,9 +120,12 @@ D.ft={title:"Free throws",maps:{"Line":spot([90],80)}};
 for(const k of ["spot","move"])for(const n in D[k].maps)if(n.startsWith("Long"))D[k].maps[n]=D[k].maps[n].map(pts=>{const [x,y]=pts.at(-1),dx=x-170,dy=y-32,r=Math.hypot(dx,dy),nr=Math.max(144,144+(r-157)*.6);return [...pts.slice(0,-1),[Math.round(170+dx*nr/r),Math.round(32+dy*nr/r)]]});
 const L=[];
 const add=(cat,id,name,tips,extra)=>L.push({cat,id,name,tips,...extra});
-add("Warm-up","jog","Jog or shuffle",["Start slow and stay light on your feet","Shuffle low, without crossing your feet","Keep going for 2 minutes"]);
-add("Warm-up","swings","Leg swings and calf raises",["Hold a wall or post","Swing each leg forward and back 10 times","Rise onto your toes, then lower slowly, 10 times"]);
 add("Handling","pound","Pound dribbles",["Feet shoulder-width, knees bent","Dribble hard below your hip","Eyes up","30 seconds each hand"]);
+add("Handling","lowtips","Low fingertip dribbles",["Get low, feet wide","Tap the ball at about ankle height","Use your fingertips, not your palm","Start with your weak hand"]);
+add("Handling","highlow","High to low dribbles",["A few hard bounces at waist height","Drop your hips","Then quick, low bounces","Start with your weak hand"]);
+add("Handling","vdrib","V dribbles",["Get low, feet wide","Push the ball across your front with one hand","Pull it back with the same hand","Keep it below your knees"]);
+add("Handling","pushpull","Back and forth dribbles",["One foot forward","Dribble beside your leg","Push the ball forward, then pull it back","Keep your hand on top or the side, not under"]);
+add("Handling","inout","In and out dribbles",["Get low, feet wide","Move the ball inwards as if to cross over","Flick it back out with the same hand","Fake with your shoulders and eyes"]);
 add("Handling","cross","Crossovers",["Stay low","Push the ball across below your knees","Catch it with the other hand out wide","30 seconds"]);
 add("Handling","legs","Between the legs",["Step one foot forward","Push the ball through from the front","Receive it behind with the other hand","30 seconds"]);
 add("Handling","back","Behind the back",["Knees bent, chest up","Wrap your hand around the side of the ball","Push it behind you to the other hand","30 seconds"]);
@@ -141,10 +144,10 @@ add("Layups","spin","Spin layup",["Plant your front foot at the dot","Turn your 
 add("Jump","squat","Squats to calf raise",["Feet shoulder-width","Sit back, chest up","Stand and rise onto your toes","8 reps"]);
 add("Jump","stepup","Step-ups",["Use a low, solid step","Whole foot on the step","Push through that leg to stand","6 each leg"]);
 add("Jump","hops","Small jumps",["Bend your knees a little","Jump low","Land softly and quietly","5 jumps"]);
-add("Cool-down","stretch","Stretch",["Calves, quads and hips","Hold each for 30 seconds","Breathe and don't bounce"]);
+const REQ={"lowtips":"20 seconds each hand","highlow":"20 seconds each hand","vdrib":"20 seconds each hand","pushpull":"20 seconds each hand","inout":"20 seconds each hand","pound": "30 seconds each hand", "cross": "30 seconds", "legs": "30 seconds", "back": "30 seconds", "zig": "4 times through", "elbow": "10 makes", "pull": "5 makes each side", "squat": "8 reps", "stepup": "6 each leg", "hops": "5 jumps", "form": "5 in a row at each of 3 spots"};
 const HELP={lay:"Hollow circle is your start, dot is your footwork spot, number is your finish.",side:0,pivot:0,spin:0};
-const BUILT=[{name:"TEST Workout",ids:["jog","swings","pound","cross","legs","back","zig","form","elbow","pull","spot","move","step","ft","lay","side","pivot","spin","squat","stepup","hops","stretch"]},{name:"Hoops practice",ids:["jog","swings","pound","cross","legs","back","form","elbow","pull","spot","ft","squat","stepup","hops","stretch"]}];
-let s={ticks:{},sessions:[],shots:{},att:{},pick:{},workouts:[],current:"TEST Workout",games:[],theme:"dark"};
+const BUILT=[{name:"TEST Workout",ids:["pound","lowtips","highlow","vdrib","pushpull","inout","cross","legs","back","zig","form","elbow","pull","spot","move","step","ft","lay","side","pivot","spin","squat","stepup","hops"]},{name:"Hoops practice",ids:["pound","cross","legs","back","form","elbow","pull","spot","ft","squat","stepup","hops"]}];
+let s={ticks:{},sessions:[],shots:{},att:{},pick:{},form:{},workouts:[],current:"TEST Workout",games:[],theme:"dark"};
 try{Object.assign(s,JSON.parse(localStorage.getItem("hoopbuddy"))||{})}catch(e){}
 if(typeof s.att!=="object")s.att={};
 const $=id=>document.getElementById(id),keep=()=>{try{localStorage.setItem("hoopbuddy",JSON.stringify(s))}catch(e){}};
@@ -156,40 +159,47 @@ const best=(id,i)=>{let b=null;s.sessions.forEach(x=>setsOf(x).filter(t=>t.id===
 const label=id=>{const [k,n]=id.split("|");return (D[k]?D[k].title:k)+", "+n};
 const all=()=>[...BUILT,...s.workouts];
 const current=()=>all().find(w=>w.name===s.current)||BUILT[0];
-// how-to points, map, score boxes and video for one drill
-function details(d,scoring){
-const box=el("div"),ul=el("ul");d.tips.forEach(t=>ul.append(el("li",t)));box.append(ul);
-if(["jog", "swings", "pound", "cross", "legs", "back", "zig", "squat", "stepup", "hops", "stretch", "elbow", "pull"].includes(d.id))["d"].forEach(t=>{const i=el("img");i.className="art a"+t;i.loading="lazy";i.alt=d.name;i.src=`art-${d.id}-${t}.webp`;box.append(i)});
-if(!d.kind)return box;
-const k=d.kind,maps=D[k].maps,pickMap=el("select"),att=el("select"),pic=el("div"),rows=el("div");
-Object.keys(maps).forEach(n=>pickMap.add(new Option(n)));[10,20,30].forEach(n=>att.add(new Option(n)));
-pickMap.value=maps[s.pick[k]]?s.pick[k]:Object.keys(maps)[0];att.value=s.att[k]||10;
-const names=Object.keys(maps),chips=el("div"),p=el("p");
+// scoring boxes (always showing) and the how-to with picture or map (in the dropdown)
+function details(d,scoring,onReq){
+const entry=el("div"),how=el("div"),ul=el("ul");d.tips.forEach(t=>ul.append(el("li",t)));how.append(ul);
+if(["lowtips","highlow","vdrib","pushpull","inout","pound","cross","legs","back","zig","squat","stepup","hops","elbow","pull"].includes(d.id)){const i=el("img");i.className="art";i.loading="lazy";i.alt=d.name;i.src=`art-${d.id}-d.webp`;how.append(i)}
+if(!d.kind)return{entry,how};
+const k=d.kind,maps=D[k].maps,names=Object.keys(maps),pickMap=el("select"),att=el("select"),pic=el("div"),rows=el("div"),chips=el("div"),p=el("p");
+names.forEach(n=>pickMap.add(new Option(n)));[10,20,30].forEach(n=>att.add(new Option(n)));
+pickMap.value=maps[s.pick[k]]?s.pick[k]:names[0];att.value=s.att[k]||10;
 function chipRows(){chips.replaceChildren();if(names.length<2)return;
-const parts=n=>/^(Close|Mid|Long) \d$/.test(n)?n.split(" "):null,cur=parts(pickMap.value);
+const cur=/^(Close|Mid|Long) \d$/.test(pickMap.value)?pickMap.value.split(" "):null;
 const row=(title,opts,on,to)=>{const r=el("div",undefined,"chips");r.append(el("span",title));opts.forEach(o=>{const c=el("button",o,"chip");c.type="button";c.setAttribute("aria-pressed",o===on);c.onclick=()=>{pickMap.value=to(o);pickMap.onchange()};r.append(c)});chips.append(r)};
 if(cur){row("Distance",["Close","Mid","Long"],cur[0],o=>o+" "+cur[1]);row("Spots",["1","2","3"],cur[1],o=>cur[0]+" "+o)}else row("Side",names,pickMap.value,o=>o)}
-if(scoring&&k!=="form")p.append("Shots ",att);box.append(chips,p);
-if(k in HELP)box.append(el("p",HELP.lay));box.append(pic,rows);
-function draw(){chipRows();const id=k+"|"+pickMap.value;pic.innerHTML=court(k,maps[pickMap.value]);rows.replaceChildren();if(!scoring)return;
-maps[pickMap.value].forEach((_,i)=>{const row=el("div",undefined,"row");
-if(k==="form"){const l=el("label"),c=el("input");c.type="checkbox";const key="form"+i;c.checked=!!s.ticks[key];c.onchange=()=>{s.ticks[key]=c.checked;keep()};l.append(c,el("span","Spot "+(i+1)+": 5 in a row"));row.append(l);rows.append(row);return}
-const name=el("span","Spot "+(i+1)),w=el("span"),f=el("input"),b=best(id,i);name.append(el("span",b===null?"No PB yet":"PB "+b+"%","pb"));
-f.type="number";f.min=0;f.max=att.value;f.inputMode="numeric";f.value=(s.shots[id]||{})[i]??"";f.setAttribute("aria-label",d.name+" spot "+(i+1)+" made");
+if(scoring){entry.append(chips);if(k!=="form"){p.append("Shots ",att);entry.append(p)}entry.append(rows)}else how.append(chips);
+if(k in HELP)how.append(el("p",HELP.lay));how.append(pic);
+function draw(){chipRows();const id=k+"|"+pickMap.value;pic.innerHTML=court(k,maps[pickMap.value]);rows.replaceChildren();
+if(onReq&&k!=="form")onReq(att.value+" shots"+(k==="ft"?"":names[0]==="Right side"?" each side":" at each spot"));
+if(!scoring)return;
+maps[pickMap.value].forEach((_,i)=>{const row=el("div",undefined,"row"),name=el("span","Spot "+(i+1)),w=el("span"),f=el("input");f.type="number";f.min=0;f.inputMode="numeric";
+if(k==="form"){f.value=s.form[i]??"";f.setAttribute("aria-label","Form shooting spot "+(i+1)+" made");
+f.oninput=()=>{if(f.value!=="")f.value=Math.max(0,Math.floor(+f.value));s.form[i]=f.value;keep()};
+w.append(f," made")}else{const b=best(id,i);name.append(el("span",b===null?"No PB yet":"PB "+b+"%","pb"));
+f.max=att.value;f.value=(s.shots[id]||{})[i]??"";f.setAttribute("aria-label",d.name+" spot "+(i+1)+" made");
 f.oninput=()=>{if(f.value!=="")f.value=Math.max(0,Math.min(+att.value,Math.floor(+f.value)));(s.shots[id]=s.shots[id]||{})[i]=f.value;keep()};
-w.append(f," / "+att.value);row.append(name,w);rows.append(row)})}
+w.append(f," / "+att.value)}
+row.append(name,w);rows.append(row)})}
 pickMap.onchange=()=>{s.pick[k]=pickMap.value;keep();draw()};
 att.onchange=()=>{s.att[k]=att.value;Object.keys(s.shots).filter(x=>x.startsWith(k+"|")).forEach(x=>delete s.shots[x]);keep();draw()};
-draw();return box}
+draw();return{entry,how}}
 function count(){const b=[...document.querySelectorAll("#list .main")],n=b.filter(x=>x.checked).length;$("count").textContent=n+" of "+b.length+" done";$("bar").max=b.length;$("bar").value=n}
 function workout(){const w=current();$("pick").replaceChildren(...all().map(x=>new Option(x.name)));$("pick").value=w.name;
 const out=[];let cat="";L.filter(d=>w.ids.includes(d.id)).forEach(d=>{if(d.cat!==cat){cat=d.cat;out.push(el("h2",cat))}
-const card=el("div",undefined,"card"),c=el("input"),more=el("details"),sum=el("summary");c.type="checkbox";c.className="main";c.setAttribute("aria-label",d.name+" done");c.checked=!!s.ticks[d.id];c.onchange=()=>{s.ticks[d.id]=c.checked;keep();count()};
-sum.append(el("b",d.name),el("small",d.kind?"How to, map and scores":"How to"));more.append(sum,details(d,true));card.append(c,more);out.push(card)});
+const card=el("div",undefined,"card"),c=el("input"),more=el("details"),sum=el("summary"),req=el("small",REQ[d.id]||"");c.type="checkbox";c.className="main";c.setAttribute("aria-label",d.name+" done");c.checked=!!s.ticks[d.id];c.onchange=()=>{s.ticks[d.id]=c.checked;keep();count()};
+const x=details(d,true,t=>req.textContent=t);
+if(d.kind){const head=el("div",undefined,"head");head.append(el("b",d.name),req);sum.textContent="How to and map";more.className="how";more.append(sum,x.how);card.append(c,head,x.entry,more)}
+else{sum.append(el("b",d.name),req,el("span","How to","hint"));more.className="whole";more.append(sum,x.how);card.append(c,more)}
+out.push(card)});
 $("list").replaceChildren(...out);count()}
-function library(){let cat="";L.forEach(d=>{if(d.cat!==cat){cat=d.cat;$("lib").append(el("h2",cat))}const x=el("details");x.append(el("summary",d.name));x.ontoggle=()=>{if(x.open&&x.children.length===1)x.append(details(d,false))};$("lib").append(x)})}
+function library(){[...new Set(L.map(d=>d.cat))].forEach(cat=>{const g=el("details",undefined,"group"),mine=L.filter(d=>d.cat===cat);g.append(el("summary",cat+" ("+mine.length+")"));
+mine.forEach(d=>{const x=el("details",undefined,"item");x.append(el("summary",d.name));x.ontoggle=()=>{if(x.open&&x.children.length===1)x.append(details(d,false).how)};g.append(x)});$("lib").append(g)})}
 function builder(){let cat="";L.forEach(d=>{if(d.cat!==cat){cat=d.cat;$("choose").append(el("h2",cat))}const l=el("label"),c=el("input");c.type="checkbox";c.value=d.id;l.append(c,el("span",d.name));$("choose").append(l)});saved()}
-function saved(){$("saved").replaceChildren(...s.workouts.map((w,i)=>{const r=el("div",undefined,"row"),b=el("button","Delete");b.onclick=()=>{if(!confirm("Delete "+w.name+"?"))return;s.workouts.splice(i,1);keep();saved();workout()};r.append(el("span",w.name+" ("+w.ids.length+" drills)"),b);return r}));if(!s.workouts.length)$("saved").textContent="None yet."}
+function saved(){$("saved").replaceChildren(...s.workouts.map((w,i)=>{const r=el("div",undefined,"row"),b=el("button","Delete");b.onclick=()=>{if(!confirm("Delete "+w.name+"?"))return;s.workouts.splice(i,1);keep();saved();workout()};r.append(el("span",w.name+" ("+w.ids.filter(id=>L.some(d=>d.id===id)).length+" drills)"),b);return r}));if(!s.workouts.length)$("saved").textContent="None yet."}
 function view(v){document.querySelectorAll("section").forEach(x=>x.hidden=x.id!==v);document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-current",b.dataset.v===v));if(v==="work")workout();if(v==="home")home();if(v==="games")games();if(v==="stats")stats();scrollTo(0,0)}
 function levelUps(){const out=[];for(const kind of ["spot","move","step"]){const order=["Close","Mid","Long"].filter(r=>Object.keys(D[kind].maps).some(n=>n.startsWith(r)));
 let msg=null;order.slice(0,-1).forEach((r,j)=>{const goes=[];s.sessions.forEach(x=>setsOf(x).forEach(t=>{const [k,n]=t.id.split("|");if(k===kind&&n.startsWith(r)&&D[k].maps[n]&&t.spots.length===D[k].maps[n].length)goes.push(t)}));
@@ -199,13 +209,14 @@ function stats(){const ids={};s.sessions.forEach(x=>setsOf(x).forEach(t=>(ids[t.
 const box=$("prog");box.replaceChildren();for(const id in ids){box.append(el("h2",label(id)));ids[id].slice(-8).forEach(g=>{const b=el("progress");b.max=100;b.value=g.v;box.append(el("p",g.d+": "+g.v+"%"),b)})}
 if(!box.children.length)box.textContent="Log a session with shot scores to see your progress.";
 $("done").textContent=s.sessions.length?s.sessions.length+" sessions logged":"None yet";
-$("hist").replaceChildren(...s.sessions.slice().reverse().map(x=>el("p",typeof x==="string"?x:x.d+(x.w?" "+x.w:"")+": "+x.n+"/"+x.of+" done"+(x.ft==null?"":", free throws "+x.ft+"/10")+setsOf(x).map(t=>". "+label(t.id)+": "+t.spots.map(k=>(k.i+1)+") "+k.m+"/"+t.att).join(", ")).join(""))))}
+$("hist").replaceChildren(...s.sessions.slice().reverse().map(x=>el("p",typeof x==="string"?x:x.d+(x.w?" "+x.w:"")+": "+x.n+"/"+x.of+" done"+(x.ft==null?"":", free throws "+x.ft+"/10")+(x.form==null?"":", form shooting "+x.form+" made")+setsOf(x).map(t=>". "+label(t.id)+": "+t.spots.map(k=>(k.i+1)+") "+k.m+"/"+t.att).join(", ")).join(""))))}
 $("pick").onchange=e=>{s.current=e.target.value;keep();workout()};
 $("finish").onclick=()=>{const w=current(),boxes=[...document.querySelectorAll("#list .main")],n=boxes.filter(x=>x.checked).length;
 const sets=Object.entries(s.shots).map(([id,o])=>({id,att:+(s.att[id.split("|")[0]]||10),spots:Object.entries(o).filter(([,m])=>m!=="").map(([i,m])=>({i:+i,m:+m}))})).filter(t=>t.spots.length);
-if(!n&&!sets.length)return;
+const form=Object.values(s.form).filter(v=>v!=="").reduce((a,v)=>a+ +v,0),hasForm=Object.values(s.form).some(v=>v!=="");
+if(!n&&!sets.length&&!hasForm)return;
 const news=[];sets.forEach(t=>t.spots.forEach(k=>{const old=best(t.id,k.i),now=pc(k.m,t.att);if(old!==null&&now>old)news.push("🎉 New PB! "+label(t.id)+" spot "+(k.i+1)+": "+now+"%")}));
-s.sessions.push({d:day(),w:w.name,n,of:boxes.length,sets});s.ticks={};s.shots={};keep();workout();banners(news);scrollTo(0,0)};
+s.sessions.push({d:day(),w:w.name,n,of:boxes.length,sets,form:hasForm?form:null});s.ticks={};s.shots={};s.form={};keep();workout();banners(news);scrollTo(0,0)};
 $("saveW").onclick=()=>{const name=$("wname").value.trim(),ids=[...document.querySelectorAll("#choose input:checked")].map(x=>x.value);
 if(!name||!ids.length)return alert("Add a name and tick at least one drill.");if(BUILT.some(w=>w.name===name))return alert("Pick a different name.");
 s.workouts=s.workouts.filter(w=>w.name!==name);s.workouts.push({name,ids});s.current=name;keep();$("wname").value="";document.querySelectorAll("#choose input").forEach(x=>x.checked=false);saved();view("work")};
@@ -226,5 +237,6 @@ $("saveG").onclick=()=>{if($("g-pts").value==="")return alert("Add your points f
 $("again").onclick=()=>{const x=s.sessions.at(-1);if(x&&x.w)s.current=x.w;keep();view("work")};
 $("addg").onclick=()=>view("games");$("newW").onclick=()=>view("build");
 library();builder();view("home");banners();
+setTimeout(()=>{$("cover").hidden=true},5000);
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js");
 </script></body></html>
