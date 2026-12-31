@@ -43,7 +43,7 @@ nav{border-top:1px solid #454954}
 @font-face{font-family:Baloo;font-weight:600;font-display:swap;src:url(baloo-2-600.woff2) format("woff2")}@font-face{font-family:Baloo;font-weight:700;font-display:swap;src:url(baloo-2-700.woff2) format("woff2")}@font-face{font-family:Nunito;font-weight:500;font-display:swap;src:url(nunito-500.woff2) format("woff2")}@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(nunito-700.woff2) format("woff2")}
 body,button,input,select,textarea{font-family:Nunito,system-ui,sans-serif}body{font-weight:500}h1,h2,h3,#cover b,.stats b{font-family:Baloo,system-ui,sans-serif}
 .card{position:relative}.card>input{position:absolute;left:12px;top:17px;margin:0;width:26px;height:26px;z-index:1}
-.card details{background:none}.card summary{list-style:none;cursor:pointer;color:var(--t)}.card summary::-webkit-details-marker{display:none}.card .whole summary,.card .head{padding:12px 0 8px 40px;min-height:40px}.card .how summary{color:var(--o);font-weight:700;padding:12px 0}.card .how summary::after,.card .hint::after{content:" ▾";color:var(--a)}.card details[open] summary::after,.card details[open] .hint::after{content:" ▴"}.card .hint{display:block;color:var(--m);font-size:.85rem}.card .head b{display:block}
+.card details{background:none}.card summary{list-style:none;cursor:pointer;color:var(--t)}.card summary::-webkit-details-marker{display:none}.card .whole summary,.card .head{padding:12px 0 8px 40px;min-height:40px}.card .how summary{color:var(--o);font-weight:700;padding:12px 0}.card .how summary::after,.card .hint::after{content:" ▾";color:var(--a)}.card .how[open] summary::after,.card details[open] .hint::after{content:" ▴"}.card .hint{display:block;color:var(--m);font-size:.85rem}.card .head b{display:block}
 .card summary b{display:block}.card small{display:block;color:var(--o);font-weight:700;font-size:.95rem}details.item{background:var(--bg)}
 .chips{display:flex;align-items:center;gap:6px;margin:8px 0}.chips span{width:72px}.chips .chip{flex:1;min-height:44px;border-radius:22px;border:2px solid var(--a);background:none;color:var(--t)}
 .chips .chip[aria-pressed=true]{background:var(--a);color:#000;font-weight:700}
@@ -55,9 +55,11 @@ nav button.ball span{font-size:.85rem;font-weight:700;color:var(--m)}nav button.
 <nav><button data-v="home">Home</button><button data-v="lib">Drills</button><button data-v="work" class="ball" aria-label="Workouts"><img src="ball.png" alt=""><span>Workout</span></button><button data-v="stats">Practice</button><button data-v="games">Games</button></nav>
 <div id="news" aria-live="polite"></div>
 <section id="home" hidden><img class="buddy" src="buddy.webp" alt="Swishie mascot"><div class="box"><p id="lastw"></p><div class="stats" id="hstats"></div></div>
+<button class="wide" id="jumpb">🚀 Jump training</button>
 <button class="wide" id="again">Do my last workout</button>
 <div class="box"><p>Last game</p><div class="stats" id="hgame"></div><button class="wide" id="addg">+ Add game</button></div>
 </section>
+<section id="jump" hidden></section>
 <section id="games" hidden><h2>Add a game</h2><div class="gin">
 <input id="g-date" type="date" aria-label="Date"><input id="g-opp" type="text" placeholder="Opponent" aria-label="Opponent">
 <input id="g-pts" type="number" min="0" placeholder="Points (needed)" aria-label="Points"><input id="g-reb" type="number" min="0" placeholder="Rebounds" aria-label="Rebounds">
@@ -156,7 +158,7 @@ add("Jump","hops","Small jumps",["Bend your knees a little","Jump low","Land sof
 const REQ={"lowtips":"20 seconds each hand","highlow":"20 seconds each hand","vdrib":"20 seconds each hand","pushpull":"20 seconds each hand","inout":"20 seconds each hand","pound": "30 seconds each hand", "cross": "30 seconds", "legs": "30 seconds", "back": "30 seconds", "zig": "4 times through", "squat": "8 reps", "stepup": "6 each leg", "hops": "5 jumps", "form": "5 in a row at each of 3 spots"};
 const HELP={lay:"Hollow circle is your start, dot is your footwork spot, number is your finish.",side:0,pivot:0,spin:0};
 const BUILT=[{name:"TEST Workout",ids:["pound","lowtips","highlow","vdrib","pushpull","inout","cross","legs","back","zig","form","elbow","pull","spot","move","step","ft","lay","side","pivot","spin","squat","stepup","hops"]},{name:"Hoops practice",ids:["pound","cross","legs","back","form","elbow","pull","spot","ft","squat","stepup","hops"]}];
-let s={ticks:{},sessions:[],shots:{},att:{},pick:{},form:{},sel:{},skip:[],workouts:[],current:"TEST Workout",games:[],theme:"dark"};
+let s={ticks:{},sessions:[],shots:{},att:{},pick:{},form:{},jpick:["snap","line","pogo","sqj","cmj","broad","skate","box"],jticks:{},jgo:false,sel:{},skip:[],workouts:[],current:"TEST Workout",games:[],theme:"dark"};
 try{Object.assign(s,JSON.parse(localStorage.getItem("hoopbuddy"))||{})}catch(e){}
 if(typeof s.att!=="object")s.att={};
 const $=id=>document.getElementById(id),keep=()=>{try{localStorage.setItem("hoopbuddy",JSON.stringify(s))}catch(e){}};
@@ -214,7 +216,7 @@ function library(){[...new Set(L.map(d=>d.cat))].forEach(cat=>{const g=el("detai
 mine.forEach(d=>{const x=el("details",undefined,"item");x.append(el("summary",d.name));x.ontoggle=()=>{if(x.open&&x.children.length===1)x.append(details(d,false).how)};g.append(x)});$("lib").append(g)})}
 function builder(){let cat="";L.forEach(d=>{if(d.cat!==cat){cat=d.cat;$("choose").append(el("h2",cat))}const l=el("label"),c=el("input");c.type="checkbox";c.value=d.id;l.append(c,el("span",d.name));$("choose").append(l)});saved()}
 function saved(){$("saved").replaceChildren(...s.workouts.map((w,i)=>{const r=el("div",undefined,"row"),b=el("button","Delete");b.onclick=()=>{if(!confirm("Delete "+w.name+"?"))return;s.workouts.splice(i,1);keep();saved();workout()};r.append(el("span",w.name+" ("+w.ids.filter(id=>L.some(d=>d.id===id)).length+" drills)"),b);return r}));if(!s.workouts.length)$("saved").textContent="None yet."}
-function view(v){document.querySelectorAll("section").forEach(x=>x.hidden=x.id!==v);document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-current",b.dataset.v===v));if(v==="work")workout();if(v==="home")home();if(v==="games")games();if(v==="stats")stats();scrollTo(0,0)}
+function view(v){document.querySelectorAll("section").forEach(x=>x.hidden=x.id!==v);document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-current",b.dataset.v===v));if(v==="work")workout();if(v==="jump")jump();if(v==="home")home();if(v==="games")games();if(v==="stats")stats();scrollTo(0,0)}
 function levelUps(){const out=[];for(const kind of ["spot","move","step"]){const order=["Close","Mid","Long"].filter(r=>Object.keys(D[kind].maps).some(n=>n.startsWith(r)));
 let msg=null;order.slice(0,-1).forEach((r,j)=>{const goes=[];s.sessions.forEach(x=>setsOf(x).forEach(t=>{const [k,n]=t.id.split("|");if(k===kind&&n.startsWith(r)&&D[k].maps[n]&&t.spots.length===D[k].maps[n].length)goes.push(t)}));
 if(goes.length>=3&&goes.slice(-3).every(t=>t.spots.every(k=>k.m/t.att>=.6)))msg="Level up! "+D[kind].title+": you're ready for "+order[j+1]+" range."});if(msg)out.push(msg)}return out}
@@ -249,8 +251,44 @@ $("chart").replaceChildren(...last.map(g=>{const i=el("i");i.style.height=(g.pts
 $("glist").replaceChildren(...s.games.slice().reverse().map(g=>el("p",[g.date,g.opp,g.pts+" pts",g.reb&&g.reb+" reb",g.ast&&g.ast+" ast",g.stl&&g.stl+" stl",g.fls&&g.fls+" fouls",g.note].filter(Boolean).join(" · "))))}
 const F=["date","opp","pts","reb","ast","stl","fls","note"];
 $("saveG").onclick=()=>{if($("g-pts").value==="")return alert("Add your points first.");s.games.push(Object.fromEntries(F.map(k=>[k,$("g-"+k).value])));keep();F.forEach(k=>$("g-"+k).value="");games()};
-$("again").onclick=()=>{const x=s.sessions.at(-1);if(x&&x.w)s.current=x.w;keep();view("work")};
+$("again").onclick=()=>{const x=s.sessions.at(-1);if(x&&x.w==="Jump training")return view("jump");if(x&&x.w)s.current=x.w;keep();view("work")};
 $("addg").onclick=()=>view("games");$("newW").onclick=()=>view("build");
+// jump training: pick drills, then do them. n = landings in the whole drill, for the daily total
+const Y="https://www.youtube.com/";
+const J=[
+[1,"snap","Snap downs","2 sets of 5",10,["Start tall on your toes, arms up","Drop fast into a half squat","Freeze: quiet feet, knees over toes"],"shorts/NSU8RQCyD08"],
+[1,"line","Line hops","2 sets of 10",20,["Stand beside a line","Small quick hops side to side","Stay light on the balls of your feet"],"shorts/8wi6WV6hOko"],
+[1,"pogo","Pogo hops","2 sets of 10",20,["Feet close, knees only slightly bent","Small bounces from your ankles","Keep it low and springy"],"shorts/9UaKEFD1cDg"],
+[1,"sqj","Squat jumps","2 sets of 5",10,["Sit into a half squat","Jump straight up","Land softly and reset each time"],"shorts/eUdhcQcONaE"],
+[2,"cmj","Countermovement jumps","2 sets of 4",8,["Stand tall","Dip quickly and swing your arms","Jump as high as you can, land softly"],"watch?v=sLvArswhYMQ"],
+[2,"broad","Broad jump and stick","2 sets of 3",6,["Swing your arms back","Jump forward","Hold the landing for 2 seconds"],"shorts/Fhz-s_Hqo8I"],
+[2,"skate","Skater jumps","2 sets of 4 each side",16,["Hop sideways off one leg","Land on the other","Find your balance before the next one"],"watch?v=JQUqVHxbYEw"],
+[2,"box","Low box jumps","2 sets of 4",8,["Use a low, solid box that won't slide","Swing your arms and jump on","Land softly, then step down (don't jump down)"],"shorts/vGQa9nP3NgA"],
+[3,"tuck","Tuck jumps","2 sets of 4",8,["Jump up and lift your knees","Land softly","Reset if your landing gets noisy"],"watch?v=-bnJGikRGsM"],
+[3,"drop","Depth drops","2 sets of 3",6,["Step off a low box, don't jump off","Land on both feet and freeze","Knees over toes, chest up"],"watch?v=qRbeVhfW6Mk"],
+[3,"slpogo","Single-leg pogo hops","2 sets of 6 each leg",24,["Hold a wall if you need to","Small bounces on one foot","Stop when it stops feeling springy"],"watch?v=Yq75-6SUn7A"],
+[3,"slbroad","Single-leg broad jump","2 sets of 3 each leg",12,["Jump forward off one leg","Land on the same leg","Stick it for 2 seconds"],"shorts/IQU7gWOUREM"]];
+const LV={1:"Level 1: learn to land",2:"Level 2: jump higher",3:"Level 3: advanced"};
+const link=(text,path)=>{const a=el("a",text,"v");a.href=Y+path;a.target="_blank";a.rel="noopener";return a};
+const total=()=>{const c=J.filter(j=>s.jpick.includes(j[1])),n=c.reduce((a,j)=>a+j[4],0);return{c,n,text:c.length+" drills · about "+Math.round(c.length*1.5)+" min · "+n+" landings"+(n>100?" (beginners: aim for 80 to 100)":"")}};
+function jump(){const box=$("jump"),out=[el("h2","Jump training")];
+out.push(el("p","Coming back from an injury? Get cleared first. Stop if anything hurts."),el("p","Warm up for 5 minutes first. 2 sessions a week, not two days in a row. Rest about 1 minute between sets."));
+const t=total(),sum=el("p",t.text);let lv=0;
+if(!s.jgo){out.push(el("p","Pick 7 or 8 drills."),sum);
+J.forEach(j=>{const [l,id,name,reps]=j;if(l!==lv){lv=l;out.push(el("h2",LV[l]))}
+const card=el("div",undefined,"card"),c=el("input"),head=el("div",undefined,"head"),more=el("details",undefined,"how"),ul=el("ul");c.type="checkbox";c.checked=s.jpick.includes(id);c.setAttribute("aria-label","Pick "+name);
+c.onchange=()=>{s.jpick=c.checked?[...s.jpick,id]:s.jpick.filter(x=>x!==id);keep();sum.textContent=total().text};
+head.append(el("b",name),el("small",reps));j[5].forEach(x=>ul.append(el("li",x)));more.append(el("summary","How to and video"),ul,link("▶ Watch on YouTube",j[6]));card.append(c,head,more);out.push(card)});
+const up=el("details"),ul=el("ul");["Stay on Level 1 for 2 to 3 weeks","Move up when your landings are quiet and steady and nothing hurts","Swap in a few Level 2 drills at a time","Try Level 3 after a couple of months, a few drills at a time"].forEach(x=>ul.append(el("li",x)));
+up.append(el("summary","How to level up"),ul,el("p","Videos:"),link("▶ Snap downs to depth drops","watch?v=6HFB64kFeNk"),el("br"),link("▶ Building up to tuck jumps","watch?v=rgV4vuBw8Us"));out.push(up);
+const go=el("button","Start jump session","wide");go.onclick=()=>{if(!total().c.length)return alert("Pick at least one drill.");s.jgo=true;keep();jump();scrollTo(0,0)};out.push(go)}
+else{out.push(sum);t.c.forEach(j=>{const [l,id,name,reps]=j;const card=el("div",undefined,"card"),c=el("input"),more=el("details",undefined,"whole"),sm=el("summary"),ul=el("ul");c.type="checkbox";c.className="jdone";c.checked=!!s.jticks[id];c.setAttribute("aria-label",name+" done");c.onchange=()=>{s.jticks[id]=c.checked;keep()};
+sm.append(el("b",name),el("small",reps),el("span","How to and video","hint"));j[5].forEach(x=>ul.append(el("li",x)));more.append(sm,ul,link("▶ Watch on YouTube",j[6]));card.append(c,more);out.push(card)});
+const fin=el("button","Log jump session","wide"),back=el("button","Change drills","wide");
+fin.onclick=()=>{const n=t.c.filter(j=>s.jticks[j[1]]).length;if(!n)return alert("Tick the drills you did first.");s.sessions.push({d:day(),w:"Jump training",n,of:t.c.length,sets:[]});s.jticks={};s.jgo=false;keep();view("home");banners(["Jump session logged: "+n+" of "+t.c.length+" drills 🚀"])};
+back.onclick=()=>{s.jgo=false;keep();jump();scrollTo(0,0)};out.push(fin,back)}
+box.replaceChildren(...out)}
+$("jumpb").onclick=()=>view("jump");
 library();builder();view("home");banners();
 setTimeout(()=>{$("cover").hidden=true},2500);
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js");
